@@ -260,6 +260,15 @@ spring:
                 - SharedAuth
                 - SecureHeaders
                 - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+            # OWS requests naming no service, or a service of no route above, answered by the gateway.
+            # Keep it after the REST and GeoWebCache routes: /rest/workspaces/ows matches its last path pattern too.
+            - id: ows_no_service
+              uri: no://op
+              predicates:
+                - Path=${basepath}/ows,${basepath}/{workspace}/ows,${basepath}/{workspace}/{layer}/ows
+              filters:
+                - SecureHeaders
+                - OwsNoService
             # Web UI configuration routes
             - id: webui
               uri: ${targets.webui}
