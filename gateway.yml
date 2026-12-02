@@ -46,8 +46,13 @@ targets:
 # Configure routes to services. See https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc.html
 server:
   port: 8080
-  # Let spring-boot's ForwardedHeaderFilter take care of reflecting the client-originated protocol and address in the HttpServletRequest
-  forward-headers-strategy: framework
+  request:
+    header:
+      forwarded:
+        # Let spring-boot's ForwardedHeaderFilter take care of reflecting the client-originated protocol and address in the HttpServletRequest
+        strategy: framework
+        # A reverse proxy in front of the gateway may send its base path in X-Forwarded-Prefix
+        use-prefix: true
   compression:
     enabled: true
     mime-types:

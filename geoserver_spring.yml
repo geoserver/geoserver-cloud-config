@@ -3,8 +3,13 @@
 # application from geoserver configuration.
 server:
   port: 8080
-  # Ensures protocol (http vs https) is preserved behind K8s Ingress or Docker Proxies
-  forward-headers-strategy: framework
+  request:
+    header:
+      forwarded:
+        # Ensures protocol (http vs https) is preserved behind K8s Ingress or Docker Proxies
+        strategy: framework
+        # The public base path, such as /geoserver/cloud, arrives in X-Forwarded-Prefix
+        use-prefix: true
   shutdown: graceful
   tomcat:
     # Maximum number of connections that the server accepts and processes at any given time.
